@@ -1,0 +1,37 @@
+#pragma once
+
+// Copy this file to include/config.h and fill in your Wi-Fi credentials,
+// OR leave WIFI_SSID empty to configure Wi-Fi via the built-in "ChessTV-Setup"
+// SoftAP portal at 192.168.4.1 on first boot.
+
+#define WIFI_SSID           ""
+#define WIFI_PASS           ""
+
+// Optional Lichess Personal Access Token (leave empty for unauthenticated API).
+// Providing a read-only token allows faster API requests during daily sync.
+#define LICHESS_TOKEN       ""
+
+// Daily sync interval and rolling window
+#define SYNC_INTERVAL_SEC   86400UL          // 24 hours
+#define GAME_LOOKBACK_SEC   86400UL          // Fetch last 24 hours' classical games
+#define FALLBACK_LOOKBACK_SEC (36UL * 3600UL) // Fallback window if <5 analyzed games in 24h
+
+// Memory & storage budget (LittleFS cache)
+// 20 games * ~20 KB max = ~400 KB; capped at 512 KB to protect flash wear & RAM
+#define MAX_GAMES_STORED    20
+#define MAX_CACHE_BYTES     (512UL * 1024UL)
+#define SYNC_CANDIDATE_LIMIT 30
+#define TOP_PLAYERS_TO_FETCH 80
+#define MAX_USERS_TO_SCAN    45
+
+// Battery conservation & display brightness
+#define DEFAULT_BRIGHTNESS_PCT 60
+#define DIM_BRIGHTNESS_PCT     25
+#define INACTIVITY_DIM_MS      (5UL * 60UL * 1000UL) // Dim after 5 minutes of no touch
+#define LOOP_IDLE_DELAY_MS     35                    // ~28 Hz touch polling
+
+// Playback & network settings
+#define END_OF_GAME_HOLD_MS    15000UL               // Pause 15s at game end before auto-next
+#define NTP_SERVER_1           "pool.ntp.org"
+#define NTP_SERVER_2           "time.nist.gov"
+#define LICHESS_TLS_INSECURE   0                     // Set 1 only if root CA rotation breaks TLS
